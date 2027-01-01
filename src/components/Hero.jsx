@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import OrbitGlobe from './OrbitGlobe.jsx';
 import { Arrow, EmailForm, IconFlag, IconScan, IconTarget, IconTick, Typewriter } from './ui.jsx';
 
@@ -10,12 +10,9 @@ function clock(d) {
 
 export default function Hero() {
   const [mode, setMode] = useState('observe');
-  const [auto, setAuto] = useState(true);
   const [log, setLog] = useState([]);
   const [stats, setStats] = useState({ inView: 0, flagged: 0, scanning: 0, targets: 0 });
   const [now, setNow] = useState(() => new Date());
-  const modeRef = useRef(mode);
-  modeRef.current = mode;
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 1000);
@@ -23,10 +20,9 @@ export default function Hero() {
   }, []);
 
   useEffect(() => {
-    if (!auto) return undefined;
     const id = setInterval(() => setMode((m) => (m === 'observe' ? 'decide' : 'observe')), 11000);
     return () => clearInterval(id);
-  }, [auto]);
+  }, []);
 
   const onEvent = useCallback((e) => {
     setLog((l) => [{ ...e, time: clock(new Date()) }, ...l].slice(0, 6));
@@ -37,26 +33,9 @@ export default function Hero() {
     );
   }, []);
 
-  const choose = (m) => {
-    setAuto(false);
-    setMode(m);
-  };
-
   return (
     <section className="hero" id="top">
       <div className="hero__grid" aria-hidden="true" />
-
-      <div className="rail" role="group" aria-label="Globe mode">
-        {[
-          ['observe', 'OBSERVE'],
-          ['decide', 'DECIDE'],
-        ].map(([k, l]) => (
-          <button key={k} className={`rail__btn ${mode === k ? 'is-on' : ''}`} onClick={() => choose(k)} aria-pressed={mode === k}>
-            <span className="rail__dot" />
-            <span className="rail__txt">{l}</span>
-          </button>
-        ))}
-      </div>
 
       <div className="hero__inner">
         <div className="hero__copy">

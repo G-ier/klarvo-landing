@@ -1,0 +1,147 @@
+# Klarvo
+
+> AI mission planning for active debris removal.
+
+Klarvo is the AI planning layer for active debris removal. We index the derelicts in low Earth orbit, plan the series one spacecraft should remove, in the order that makes sense and within every mission constraint, and simulate each decision in a digital twin before it reaches the spacecraft.
+
+- Status: works in simulation, has not flown yet
+- Customers: none yet
+- Access: early access for debris removal missions and operators
+- Contact: hello@klarvo.space
+
+## Pages
+
+- [Home](/): overview and development stages
+- [Klarvo Eye](/eye): AI mission planning, v0.3 research preview
+- [Klarvo Catalog](/catalog): removal-candidate catalog, early access
+- [How it works](/how-it-works): from catalog to simulated decision
+- [Study case](/study): multi-target removal study, in evaluation
+- [Operators](/operators): who Klarvo is built for
+- [Contact](/contact): request access or book a briefing
+
+## The problem
+
+One removal mission. Which objects, in which order?
+
+An active debris removal mission buys a fixed Δv budget, a launch-mass limit and a few months of operations. The targets you pick, and the order you visit them, decide how much collision risk actually leaves orbit.
+
+1. **Fragmented data.** Orbits, object metadata and risk models live in different files, formats and epochs. Nobody sees one picture.
+2. **A combinatorial choice.** n candidate targets means n! visiting orders, and the geometry drifts under J2 while you decide.
+3. **Decisions nobody simulated.** A removal sequence that has not been flown against propellant, drag, power and capture limits is not a plan.
+
+## Klarvo Eye
+
+Status: v0.3 research preview.
+
+Eye builds the series of derelicts one spacecraft should remove, in the order that makes sense and within every mission constraint, then simulates each decision in a digital twin before it is sent to the spacecraft.
+
+- **Sequence:** plans a series of removals, one after another, where the orbits line up and the propellant allows it.
+- **Learn:** reinforcement learning, advanced deep learning and Transformer-based models reason over a changing set of candidate objects.
+- **Constrain:** Δv budget, propellant, launch-mass cap, mission days, capture limits and disposal fuel are respected, never traded away.
+- **Simulate:** every decision runs in a digital twin of the mission first, so the spacecraft only receives decisions that already worked.
+- **Prioritise:** operator-set priority fields and orbital-region masks steer which debris comes first.
+- **Benchmark:** checked against beam search, annealing and exact branch-and-bound. The best simulated plan wins.
+
+Objects outside the Δv or mass budget are deferred, never forced into the sequence.
+
+### What Eye adapts to
+
+Eye learns from randomised removal scenarios and re-plans on fresh catalog epochs.
+
+| Space environment | Your spacecraft |
+| --- | --- |
+| J2 nodal and apsidal drift | Wet mass and propellant, tracked with Tsiolkovsky |
+| Atmospheric drag on every leg | Launch-mass cap and Δv budget |
+| Eclipse fraction and battery depth of discharge | Slew limits |
+| New catalog epochs and unseen object sets | Capture envelope for tumbling stages |
+| Local debris density around each target | Disposal fuel carried for each removal |
+
+## Klarvo Catalog
+
+Status: early access.
+
+The removal-candidate catalog of low Earth orbit. Every derelict indexed and scored by Klarvo: orbits, object metadata and criticality in one place, built from open data you can check.
+
+- **Ingest:** public TLE snapshots and GCAT / DISCOS-style metadata, merged into one catalog.
+- **Filter:** derelicts only: rocket bodies, dead payloads, fragments.
+- **Score:** criticality Δq from an open, reproducible method (after McKnight et al. 2021).
+- **Context:** empirical spatial density of each object's neighbourhood.
+- **Query:** by regime, inclination band, node, mass and area.
+
+## How it works
+
+1. **Index.** Klarvo Catalog builds the derelict catalog from public TLE and metadata.
+2. **Score.** Each object gets a criticality Δq and density context. You add priorities and region masks.
+3. **Sequence.** Klarvo Eye uses reinforcement learning and Transformer-based models to build removal sequences within your mission constraints.
+4. **Simulate.** Every candidate decision is flown in a digital twin of the mission: orbits, drag, power, slew and capture.
+5. **Decide.** You get a ranked, auditable plan. The spacecraft gets a decision that has already been simulated.
+
+### Digital twin
+
+Klarvo keeps a digital twin of each removal mission: the spacecraft, the objects in its sequence and the orbits they share. It checks orbits with J2 and drag, propellant and Δv, eclipse and power, slew, and the capture envelope.
+
+A decision that fails in the twin goes back to Klarvo Eye and is re-planned. It never reaches the spacecraft.
+
+### Verification
+
+- **Tier 1, analytical audit:** J2 margin checks on every leg: node drift, plane-change bounds, propellant left after each burn.
+- **Tier 2, digital twin:** independent RK45 propagation with J2 and drag, eclipse, battery depth of discharge, slew and capture. Ready for 6-DOF Basilisk.
+- **Monte Carlo:** dispersion trials over uncertain masses, areas and execution errors.
+- **Capture limits:** contact simulation of clamping a tumbling rocket stage. Plans are checked against the capture envelope.
+
+### Verification log
+
+We publish our corrections.
+
+- **24 Dec 2026, correction:** a 10-object demo file turned out to be hand-written, not real catalog data (17 of 20 TLE lines fail the checksum). Results based on it are withdrawn. On a rerun with real orbits, classical beam search did as well as or better than the learned model.
+- **v0.3, release:** two-tier verification: analytical J2 margin audit plus numerical Cowell propagation with drag, eclipse, battery and slew checks.
+- **Study, capture:** contact simulation of clamping a tumbling rocket stage, published with its model, assumptions and limits.
+
+## Development stages
+
+The planner works in simulation. It has not flown yet.
+
+1. **Real data** (done): public orbits and object records, joined into one list the planner can use.
+2. **Simulation** (we are here): we fly the plans in software, with changing orbits, fuel and limits.
+3. **Hardware on the ground** (not yet): small test vehicles that float on air, so the planner meets real physics.
+4. **A small mission in orbit** (not yet): the whole system, working in real mission conditions.
+
+We do not have a customer yet. We are looking for one mission team to test the planner with.
+
+## Study case
+
+Status: in evaluation, out shortly.
+
+Our first study asks how one spacecraft should clear several derelicts from low Earth orbit.
+
+- **The question:** which derelicts should one removal spacecraft visit, and in which order, to take out the most collision risk?
+- **The data:** derelicts from the public catalog: rocket bodies and dead satellites in low Earth orbit.
+- **The comparison:** a Klarvo plan against simpler rules, such as removing the worst objects first.
+- **The measures:** risk removed, launch mass, Δv, propellant and mission days, inside a fixed launch-mass limit.
+
+Numbers are held back until the evaluation is complete. No object has been cleared for removal.
+
+## Operators
+
+- **Mission designers:** compare candidate removal sequences in hours, not weeks, with the physics and the trade-offs visible.
+- **Removal and servicing operators:** plan a removal series your vehicle can actually reach, capture and dispose of.
+- **Agencies and programmes:** set priorities and regions, then see exactly why each object was chosen or left out.
+
+## Open data and methods
+
+Inputs and methods we build on, not partners or customers. No proprietary environment model required.
+
+- CelesTrak: TLE snapshots
+- GCAT: object metadata
+- DISCOS-style CSV: mass and dimensions
+- McKnight et al. 2021: criticality method
+- SciPy RK45: Cowell propagation
+- Basilisk: 6-DOF upgrade hook
+
+## Contact
+
+Request early access or book a briefing: hello@klarvo.space, or use the form at [/contact](/contact). We reply within a few working days.
+
+1. **Tell us** your mission, vehicle and the orbital region you care about.
+2. **We run it:** your catalog slice and vehicle profile go through Klarvo Catalog and Klarvo Eye.
+3. **Walkthrough:** a briefing on the removal sequence: order, Δv, propellant, days, what the twin showed, and what was left out.

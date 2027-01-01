@@ -29,7 +29,9 @@ Configured in `src/config.js`.
 | `src/globe/engine.js` | Canvas globe: dot-matrix Earth from `world-atlas`, LEO orbits, HUD tags (analyzing, flag, nominal, target), tour legs |
 | `src/pages/*.jsx` | One file per page |
 | `src/components/PageHeader.jsx` | Header block shared by the inner pages |
-| `src/components/Hero.jsx` | Hero, OBSERVE/DECIDE rail, readouts, decision feed |
+| `src/components/Hero.jsx` | Hero, readouts, decision feed. The globe switches between observe and decide on its own |
+| `src/components/Audience.jsx` | FOR HUMANS / FOR AGENTS rail and the agents view (`/?view=agents`) |
+| `public/llms.txt` | Markdown version of the whole site, shown in the agents view. Written by hand: update it when page copy changes |
 | `src/components/Sections.jsx` | Reusable content sections (most copy lives here) |
 | `src/components/Stages.jsx` | Development stages on the home page. Move a stage on by changing its `state` |
 | `src/components/Chrome.jsx` | Nav (Solutions dropdown, mobile menu) and footer |

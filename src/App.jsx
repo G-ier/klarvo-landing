@@ -13,15 +13,15 @@ import StudyCase from './pages/StudyCase.jsx';
 import { initSmoothScroll, scrollToTarget } from './smooth.js';
 
 function Layout() {
-  const { pathname, hash } = useLocation();
-  useReveal(pathname);
+  const { pathname, search, hash } = useLocation();
+  useReveal(pathname + search);
   useEffect(() => initSmoothScroll(), []);
 
   // New page: start at the top, or jump to the #section in the link.
   useLayoutEffect(() => {
     const el = hash && document.getElementById(hash.slice(1));
     scrollToTarget(el || 0, { immediate: true });
-  }, [pathname, hash]);
+  }, [pathname, search, hash]);
 
   return (
     <>

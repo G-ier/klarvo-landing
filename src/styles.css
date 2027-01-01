@@ -840,6 +840,55 @@ ol {
   font-weight: 700;
 }
 
+/* humans / agents views */
+.humans {
+  position: relative;
+}
+.agents {
+  display: flex;
+  align-items: flex-start;
+  min-height: max(700px, calc(100svh - 68px));
+}
+/* Same spot as in the hero, then it follows the long document. */
+.agents .rail {
+  position: sticky;
+  left: auto;
+  top: calc(68px + max(700px, 100svh - 68px) / 2);
+  flex: none;
+  margin-left: max(12px, calc(var(--pad) - 22px));
+  background: var(--bg-2);
+}
+.agents__doc {
+  flex: 1;
+  min-width: 0;
+  max-width: 860px;
+  padding: 40px var(--pad) 96px 32px;
+}
+.agents__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--line-2);
+}
+.agents__md {
+  margin: 28px 0 0;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.agents__h {
+  color: var(--text);
+  font-weight: 700;
+}
+.agents__status {
+  margin-top: 28px;
+  font-size: 14px;
+}
+
 /* viz */
 .hero__viz {
   position: relative;
@@ -2513,14 +2562,24 @@ html.lenis body {
     padding: 48px var(--pad) 8px;
   }
   .rail {
-    top: auto;
-    bottom: auto;
+    position: static;
     transform: none;
-    left: auto;
-    right: var(--pad);
-    top: 48px;
+    width: max-content;
+    margin: 20px var(--pad) 0;
     flex-direction: row;
     padding: 6px 8px;
+  }
+  /* flow-root keeps the rail's top margin inside the frame */
+  .humans,
+  .agents {
+    display: flow-root;
+  }
+  .agents .rail {
+    top: 80px;
+    margin-left: var(--pad);
+  }
+  .agents__doc {
+    padding: 28px var(--pad) 64px;
   }
   .rail__btn {
     flex-direction: row;
@@ -2692,12 +2751,6 @@ html.lenis body {
   }
   .hero__typed {
     font-size: clamp(22px, 7vw, 32px);
-  }
-  .rail {
-    position: static;
-    margin: 20px var(--pad) 0;
-    align-self: flex-start;
-    width: max-content;
   }
   .hero {
     display: flex;
