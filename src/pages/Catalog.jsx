@@ -9,7 +9,7 @@ export default function Catalog() {
       <PageHeader
         crumbs={['Solutions', 'Klarvo Catalog']}
         tag="EARLY ACCESS"
-        title={<>Klarvo <span className="hl-text">Catalog</span></>}
+        title="Klarvo Catalog"
         lede="The removal-candidate catalog of low Earth orbit. Every derelict indexed and scored by Klarvo: orbits, object metadata and criticality in one place, built from open data you can check."
         aside={<CatalogViz />}
       />

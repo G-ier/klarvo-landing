@@ -7,22 +7,9 @@ export function usePageTitle(title) {
 }
 import { CONTACT_EMAIL, FORM_ENDPOINT } from '../config.js';
 
-export function LogoMark({ size = 26 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <path d="M4 11V4h7M21 4h7v7M28 21v7h-7M11 28H4v-7" stroke="currentColor" strokeWidth="2.6" />
-      <rect x="12.5" y="12.5" width="7" height="7" fill="var(--accent)" transform="rotate(45 16 16)" />
-    </svg>
-  );
-}
-
+/** The supplied logo file (klarvo-horizontal-on-dark). Never redraw it or type the name instead. */
 export function Logo({ big = false }) {
-  return (
-    <span className={`logo ${big ? 'logo--big' : ''}`}>
-      <LogoMark size={big ? 88 : 26} />
-      <span className="logo__word">KLARVO</span>
-    </span>
-  );
+  return <img src="/klarvo-logo.png" width="640" height="135" alt="Klarvo" className={`logo ${big ? 'logo--big' : ''}`} />;
 }
 
 export function Arrow() {
@@ -37,7 +24,7 @@ export function IconFlag() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
       <path d="M7 1 13.5 12.5H.5Z" fill="var(--risk)" />
-      <path d="M7 5v3.6M7 10v1" stroke="#0a0606" strokeWidth="1.6" />
+      <path d="M7 5v3.6M7 10v1" stroke="#05080f" strokeWidth="1.6" />
     </svg>
   );
 }
@@ -60,8 +47,8 @@ export function IconScan() {
 export function IconTarget() {
   return (
     <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-      <circle cx="7" cy="7" r="5.2" fill="none" stroke="var(--accent)" strokeWidth="1.3" strokeDasharray="2.2 1.8" />
-      <rect x="5.3" y="5.3" width="3.4" height="3.4" fill="var(--accent)" transform="rotate(45 7 7)" />
+      <circle cx="7" cy="7" r="5.2" fill="none" stroke="var(--plan)" strokeWidth="1.3" strokeDasharray="2.2 1.8" />
+      <rect x="5.3" y="5.3" width="3.4" height="3.4" fill="var(--plan)" transform="rotate(45 7 7)" />
     </svg>
   );
 }

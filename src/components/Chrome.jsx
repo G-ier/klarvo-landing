@@ -212,7 +212,7 @@ export function Nav() {
 const FOOT = [
   ['Solutions', [['Klarvo Eye', '/eye'], ['Klarvo Catalog', '/catalog'], ['Adaptive planning', '/eye#adaptive']]],
   ['Research', [['Study case', '/study'], ['How it works', '/how-it-works'], ['Verification log', '/how-it-works#verify'], ['Capabilities', '/how-it-works#capabilities']]],
-  ['Company', [['Mission', '/#problem'], ['Operators', '/operators'], ['Contact', '/contact']]],
+  ['Company', [['Mission', '/#problem'], ['Development stages', '/#stages'], ['Operators', '/operators'], ['Contact', '/contact']]],
 ];
 
 export function Footer() {

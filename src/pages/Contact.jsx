@@ -27,7 +27,7 @@ function NextSteps() {
         ))}
       </ol>
       <p className="next__mail mono">
-        Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} className="hl-text">{CONTACT_EMAIL}</a>
+        Prefer email? <a href={`mailto:${CONTACT_EMAIL}`} className="link-accent">{CONTACT_EMAIL}</a>
       </p>
     </div>
   );

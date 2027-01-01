@@ -127,7 +127,7 @@ export function Solutions() {
               <span className={`tag mono ${x.accent ? 'tag--accent' : ''}`}>{x.status}</span>
             </header>
             <h3 className="product__name">
-              Klarvo <span className="hl-text">{x.name}</span>
+              Klarvo <span className={x.accent ? 'hl-text' : undefined}>{x.name}</span>
             </h3>
             <p className="product__pitch">{x.pitch}</p>
             {x.accent ? <QueueViz /> : <CatalogViz />}
@@ -406,7 +406,7 @@ export function Pipeline() {
           <span className="c-dim">▸</span> twin        J2 · drag · power · slew ........ <span className="c-ok">pass</span>{'\n'}
           <span className="c-dim">▸</span> capture     tumble envelope ................. <span className="c-ok">pass</span>{'\n'}
           <span className="c-warn">!</span> excluded    2 candidates · Δv budget exceeded{'\n'}
-          <span className="c-ok">✓ plan        removal sequence · Δv · propellant · days</span>
+          <span className="c-plan">✓ plan        removal sequence · Δv · propellant · days</span>
           <span className="caret" aria-hidden="true" />
         </pre>
       </div>

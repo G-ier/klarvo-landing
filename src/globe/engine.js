@@ -6,12 +6,12 @@ const DEG = Math.PI / 180;
 const TAU = Math.PI * 2;
 
 const COL = {
-  accent: '#3a72ff',
-  ok: '#3ddc84',
-  risk: '#ff4b2b',
-  text: '#eef0ee',
-  land: '#cdd5d0',
-  muted: 'rgba(238,240,238,0.62)',
+  plan: '#5fb3c4', // only for chosen targets and the route between them
+  ok: '#a3acbe',
+  risk: '#d2605c',
+  text: '#f8fafc',
+  land: '#a3acbe',
+  muted: '#8290a8',
 };
 const MONO = '"JetBrains Mono", ui-monospace, monospace';
 
@@ -215,7 +215,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
     const rr = R * 1.5;
     ctx.save();
     ctx.translate(cx, cy);
-    ctx.strokeStyle = 'rgba(233,236,232,0.18)';
+    ctx.strokeStyle = 'rgba(163,172,190,0.18)';
     ctx.lineWidth = 1;
     ctx.beginPath();
     for (let a = 0; a < 360; a += 3) {
@@ -228,7 +228,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
 
     // rotating sweep arc
     const a0 = t * 0.35;
-    ctx.strokeStyle = COL.accent;
+    ctx.strokeStyle = COL.land;
     ctx.globalAlpha = 0.75;
     ctx.lineWidth = 2;
     ctx.beginPath();
@@ -266,21 +266,21 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
   function drawDisk() {
     // atmosphere glow
     const glow = ctx.createRadialGradient(cx, cy, R * 0.95, cx, cy, R * 1.16);
-    glow.addColorStop(0, 'rgba(58,114,255,0.14)');
-    glow.addColorStop(1, 'rgba(58,114,255,0)');
+    glow.addColorStop(0, 'rgba(163,172,190,0.14)');
+    glow.addColorStop(1, 'rgba(163,172,190,0)');
     ctx.fillStyle = glow;
     ctx.beginPath();
     ctx.arc(cx, cy, R * 1.16, 0, TAU);
     ctx.fill();
 
     const g = ctx.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.1, cx, cy, R);
-    g.addColorStop(0, '#111827');
-    g.addColorStop(1, '#05070b');
+    g.addColorStop(0, '#16213a');
+    g.addColorStop(1, '#05080f');
     ctx.fillStyle = g;
     ctx.beginPath();
     ctx.arc(cx, cy, R, 0, TAU);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(58,114,255,0.35)';
+    ctx.strokeStyle = 'rgba(163,172,190,0.35)';
     ctx.lineWidth = 1;
     ctx.stroke();
   }
@@ -321,7 +321,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
     }
     for (let lv = 0; lv <= LEVELS; lv++) {
       const hot = lv === LEVELS;
-      ctx.fillStyle = hot ? COL.accent : COL.land;
+      ctx.fillStyle = hot ? COL.text : COL.land;
       ctx.globalAlpha = hot ? 0.95 : 0.12 + 0.72 * ((lv + 0.5) / LEVELS);
       ctx.beginPath();
       for (let i = 0; i < nLand; i++) {
@@ -341,11 +341,11 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
     ctx.clip();
     const bw = R * 0.35;
     const g = ctx.createLinearGradient(scanX - bw, 0, scanX, 0);
-    g.addColorStop(0, 'rgba(58,114,255,0)');
-    g.addColorStop(1, 'rgba(58,114,255,0.10)');
+    g.addColorStop(0, 'rgba(163,172,190,0)');
+    g.addColorStop(1, 'rgba(163,172,190,0.10)');
     ctx.fillStyle = g;
     ctx.fillRect(scanX - bw, cy - R, bw, R * 2);
-    ctx.fillStyle = 'rgba(58,114,255,0.55)';
+    ctx.fillStyle = 'rgba(163,172,190,0.55)';
     ctx.fillRect(scanX, cy - R, 1, R * 2);
     ctx.restore();
   }
@@ -364,7 +364,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
   function strokeOrbits(front) {
     for (const o of tagged) {
       const hot = isTargetMode(o);
-      ctx.strokeStyle = hot ? COL.accent : COL.text;
+      ctx.strokeStyle = hot ? COL.plan : COL.text;
       ctx.globalAlpha = front ? (hot ? 0.55 : 0.17) : hot ? 0.2 : 0.07;
       ctx.lineWidth = hot ? 1.2 : 1;
       ctx.beginPath();
@@ -429,7 +429,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
     lines.forEach((ln, idx) => {
       const y = y1 - 3 + idx * 12;
       const wTxt = ctx.measureText(ln.text).width;
-      ctx.fillStyle = 'rgba(5,6,6,0.78)';
+      ctx.fillStyle = 'rgba(5,8,15,0.78)';
       ctx.fillRect(flip ? tx - wTxt - 3 : tx - 3, y - 9, wTxt + 6, 12);
       ctx.fillStyle = ln.color || COL.text;
       ctx.fillText(ln.text, tx, y);
@@ -457,14 +457,14 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
       if (!o.locked) {
         // acquiring: shrinking brackets
         const p = ease(1 - (o.lockAt - t) / 1.2);
-        brackets(x, y, 34 - 20 * p, 6, COL.accent, 0.9);
-        label(o, [{ text: `ACQUIRING ${o.id}`, color: COL.accent }]);
+        brackets(x, y, 34 - 20 * p, 6, COL.plan, 0.9);
+        label(o, [{ text: `ACQUIRING ${o.id}`, color: COL.plan }]);
         return;
       }
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(t * 0.9);
-      ctx.strokeStyle = COL.accent;
+      ctx.strokeStyle = COL.plan;
       ctx.lineWidth = 1.4;
       ctx.setLineDash([4, 4]);
       ctx.beginPath();
@@ -479,16 +479,16 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
       }
       ctx.stroke();
       ctx.restore();
-      ctx.fillStyle = COL.accent;
+      ctx.fillStyle = COL.plan;
       ctx.save();
       ctx.translate(x, y);
       ctx.rotate(Math.PI / 4);
       ctx.fillRect(-3.5, -3.5, 7, 7);
       ctx.restore();
       label(o, [
-        { text: `TGT-0${o.rank} · ${o.cls} ${o.id}`, color: COL.accent },
+        { text: `TGT-0${o.rank} · ${o.cls} ${o.id}`, color: COL.plan },
         { text: `PRIORITY ${o.rank} · Δq ${o.dq.toFixed(2)}` },
-      ], COL.accent);
+      ], COL.plan);
       return;
     }
 
@@ -546,7 +546,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
       ctx.lineTo(x - 10, y + 7);
       ctx.closePath();
       ctx.fill();
-      ctx.fillStyle = '#0a0606';
+      ctx.fillStyle = '#05080f';
       ctx.font = `700 11px ${MONO}`;
       ctx.textAlign = 'center';
       ctx.fillText('!', x, y + 5.5);
@@ -576,7 +576,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
   function drawTour() {
     const tg = tagged.filter((o) => isTargetMode(o) && o.locked).sort((a, b) => a.rank - b.rank);
     if (tg.length < 2) return;
-    ctx.strokeStyle = COL.accent;
+    ctx.strokeStyle = COL.plan;
     ctx.lineWidth = 1.2;
     ctx.setLineDash([6, 5]);
     ctx.lineDashOffset = -t * 18;
@@ -592,7 +592,7 @@ export function createGlobe(canvas, { onEvent, onStats, reducedMotion } = {}) {
       ctx.lineTo(b.sx, b.sy);
       ctx.stroke();
       ctx.globalAlpha = 0.85;
-      ctx.fillStyle = COL.accent;
+      ctx.fillStyle = COL.plan;
       ctx.fillText(`LEG ${k + 1}`, (a.sx + b.sx) / 2, (a.sy + b.sy) / 2 - 6);
     }
     ctx.setLineDash([]);

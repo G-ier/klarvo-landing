@@ -44,7 +44,6 @@ export default function Hero() {
 
   return (
     <section className="hero" id="top">
-      <div className="hero__glow" aria-hidden="true" />
       <div className="hero__grid" aria-hidden="true" />
 
       <div className="rail" role="group" aria-label="Globe mode">

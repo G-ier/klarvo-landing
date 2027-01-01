@@ -31,6 +31,7 @@ Configured in `src/config.js`.
 | `src/components/PageHeader.jsx` | Header block shared by the inner pages |
 | `src/components/Hero.jsx` | Hero, OBSERVE/DECIDE rail, readouts, decision feed |
 | `src/components/Sections.jsx` | Reusable content sections (most copy lives here) |
+| `src/components/Stages.jsx` | Development stages on the home page. Move a stage on by changing its `state` |
 | `src/components/Chrome.jsx` | Nav (Solutions dropdown, mobile menu) and footer |
 | `src/styles.css` | Design tokens (`:root`) and all styles |
 
